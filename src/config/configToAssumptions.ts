@@ -1,0 +1,53 @@
+import type { AdminConfig } from './types'
+import type { CalculationAssumptions } from '@/types/calculator'
+
+export function configToAssumptions(config: AdminConfig): CalculationAssumptions {
+  const p = config.calculator.params
+  const b = config.calculator.booleans
+  return {
+    bgCommissionMin: p.bgCommissionMin.value,
+    bgCommissionMax: p.bgCommissionMax.value,
+    bgMarginMin: p.bgMarginMin.value,
+    bgMarginMax: p.bgMarginMax.value,
+    bgProcessingFee: p.bgProcessingFee.value,
+    bgStampDutyRate: p.bgStampDutyRate.value,
+    bgGstRate: p.bgGstRate.value,
+    bgOpportunityCostRate: p.bgOpportunityCostRate.value,
+    bgFdReturnRate: p.bgFdReturnRate.value,
+    bgSecuredCommissionMin: p.bgSecuredCommissionMin.value,
+    bgSecuredCommissionMax: p.bgSecuredCommissionMax.value,
+    bgSecuredMarginMin: p.bgSecuredMarginMin.value,
+    bgSecuredMarginMax: p.bgSecuredMarginMax.value,
+    bgUnsecuredCommissionMin: p.bgUnsecuredCommissionMin.value,
+    bgUnsecuredCommissionMax: p.bgUnsecuredCommissionMax.value,
+    bgBorrowingInterestMin: p.bgBorrowingInterestMin.value,
+    bgBorrowingInterestMax: p.bgBorrowingInterestMax.value,
+    bgBorrowingProcessingFeeRateMin: p.bgBorrowingProcessingFeeRateMin.value,
+    bgBorrowingProcessingFeeRateMax: p.bgBorrowingProcessingFeeRateMax.value,
+    useCustomBorrowRate: b.useCustomBorrowRate.value,
+    customBorrowRate: p.customBorrowRate.value,
+    useAdditionalSecuredMargin: b.useAdditionalSecuredMargin.value,
+    additionalSecuredMarginPercent: p.additionalSecuredMarginPercent.value,
+    useAdditionalCashMargin: b.useAdditionalCashMargin.value,
+    additionalCashMarginPercent: p.additionalCashMarginPercent.value,
+    sbBidPremiumMin: p.sbBidPremiumMin.value,
+    sbBidPremiumMax: p.sbBidPremiumMax.value,
+    sbBidMarginMin: p.sbBidMarginMin.value,
+    sbBidMarginMax: p.sbBidMarginMax.value,
+    sbPerformancePremiumMin: p.sbPerformancePremiumMin.value,
+    sbPerformancePremiumMax: p.sbPerformancePremiumMax.value,
+    sbPerformanceMarginMin: p.sbPerformanceMarginMin.value,
+    sbPerformanceMarginMax: p.sbPerformanceMarginMax.value,
+    sbAdvancePremiumMin: p.sbAdvancePremiumMin.value,
+    sbAdvancePremiumMax: p.sbAdvancePremiumMax.value,
+    sbAdvanceMarginMin: p.sbAdvanceMarginMin.value,
+    sbAdvanceMarginMax: p.sbAdvanceMarginMax.value,
+    sbProcessingFee: p.sbProcessingFee.value,
+    sbGstRate: p.sbGstRate.value,
+    sbFdReturnRate: p.sbFdReturnRate.value,
+    bgIssuanceMinDays: p.bgIssuanceMinDays.value,
+    bgIssuanceMaxDays: p.bgIssuanceMaxDays.value,
+    sbIssuanceMinDays: p.sbIssuanceMinDays.value,
+    sbIssuanceMaxDays: p.sbIssuanceMaxDays.value,
+  }
+}
